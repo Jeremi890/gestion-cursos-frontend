@@ -1,1 +1,62 @@
-<p>formulario-curso works!</p>
+<!-- Tarjeta de Bootstrap para el formulario de registro de cursos -->
+<section class="card tarjeta-formulario border-0 shadow-sm">
+  <div class="card-header bg-white border-bottom py-3">
+    <h2 class="h5 fw-semibold mb-0">Agregar Nuevo Curso</h2>
+  </div>
+
+  <div class="card-body p-4">
+    <!-- Mensaje de error mostrado con *ngIf cuando nombre o docente están vacíos -->
+    <div *ngIf="mensajeError" class="alert alert-danger py-2 small">
+      {{ mensajeError }}
+    </div>
+
+    <!-- Campo de texto para el nombre del curso enlazado con [(ngModel)] -->
+    <div class="mb-3">
+      <label for="nombreCurso" class="form-label fw-medium">Nombre del curso</label>
+      <input
+        id="nombreCurso"
+        name="nombre"
+        type="text"
+        class="form-control"
+        placeholder="Ej. Ingeniería de Software"
+        [(ngModel)]="nombre"
+      />
+    </div>
+
+    <!-- Campo de texto para el docente enlazado con [(ngModel)] -->
+    <div class="mb-3">
+      <label for="docenteCurso" class="form-label fw-medium">Docente</label>
+      <input
+        id="docenteCurso"
+        name="docente"
+        type="text"
+        class="form-control"
+        placeholder="Ej. Ing. Laura Gómez"
+        [(ngModel)]="docente"
+      />
+    </div>
+
+    <!-- Selector de estado activo/inactivo enlazado con [(ngModel)] -->
+    <div class="mb-4">
+      <label for="estadoCurso" class="form-label fw-medium">Estado</label>
+      <select
+        id="estadoCurso"
+        name="activo"
+        class="form-select"
+        [(ngModel)]="activo"
+      >
+        <option [ngValue]="true">Activo</option>
+        <option [ngValue]="false">Inactivo</option>
+      </select>
+    </div>
+
+    <!-- Botón que dispara la validación y emisión del curso mediante (click) -->
+    <button
+      type="button"
+      class="btn btn-primary w-100"
+      (click)="agregarCurso()"
+    >
+      Agregar curso
+    </button>
+  </div>
+</section>

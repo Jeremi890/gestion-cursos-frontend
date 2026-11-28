@@ -1,0 +1,12 @@
+/* Evita saltos de línea incómodos en columnas cortas como ID, Estado y Acciones */
+.col-compacta {
+  white-space: nowrap;
+}
+
+/* Ajuste ligero del encabezado de la tabla */
+.tabla-cursos thead th {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #495057;
+}
