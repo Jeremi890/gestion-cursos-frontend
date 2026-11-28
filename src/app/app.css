@@ -1,0 +1,4 @@
+/* Limita ligeramente el ancho máximo en pantallas muy grandes para mantener lectura cómoda */
+.container {
+  max-width: 1140px;
+}

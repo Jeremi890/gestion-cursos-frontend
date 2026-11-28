@@ -1,1 +1,7 @@
-/* You can add global styles to this file, and also import other style files */
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+/* Fondo suave para que resalten las tarjetas blancas de Bootstrap */
+body {
+  background-color: #f4f6f9;
+  color: #212529;
+}
