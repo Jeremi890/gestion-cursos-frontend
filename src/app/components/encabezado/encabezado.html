@@ -1,9 +1,39 @@
-<!-- Encabezado principal con diseño responsive de Bootstrap -->
-<header class="encabezado-sistema text-white p-4 rounded-3 shadow-sm">
-  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
-    <div>
-      <h1 class="h3 fw-bold mb-1">{{ titulo }}</h1>
-      <p class="mb-0 opacity-75">{{ asignatura }}</p>
+<!-- Encabezado principal minimalista con estética neón oscura -->
+<header class="encabezado-sistema">
+  <!-- Barra superior glass con emblema geométrico y estado visual -->
+  <div class="top-bar d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div class="brand-mark d-flex align-items-center gap-2">
+      <span class="brand-icon-wrap" aria-hidden="true">
+        <svg
+          class="brand-icon"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <polygon
+            points="12,2 21,7 21,17 12,22 3,17 3,7"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+          />
+          <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+        </svg>
+      </span>
+      <span class="brand-label">GESTIÓN ACADÉMICA</span>
     </div>
+
+    <span class="pill-tag">
+      <span class="pill-live-dot" aria-hidden="true"></span>
+      PORTAL DE CURSOS
+    </span>
+  </div>
+
+  <!-- Bloque hero centrado con tipografía geométrica espaciada -->
+  <div class="hero-bloque text-center pt-4 pb-2 pt-md-5 pb-md-3 px-2">
+    <h1 class="hero-titulo mb-3">{{ titulo }}</h1>
+    <p class="hero-subtitulo mx-auto mb-0">{{ asignatura }}</p>
+    <div class="hero-divider mx-auto mt-4" aria-hidden="true"></div>
   </div>
 </header>

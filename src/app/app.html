@@ -1,26 +1,43 @@
-<!-- Contenedor principal de Bootstrap con distribución vertical -->
-<div class="container py-4 d-flex flex-column min-vh-100">
-  <!-- Encabezado del sistema -->
-  <app-encabezado></app-encabezado>
+<!-- Lienzo oscuro enmarcado con aurora neón magenta/azul inspirado en la referencia -->
+<div class="app-viewport py-3 py-md-4 px-2 px-md-4 min-vh-100 d-flex align-items-stretch justify-content-center">
+  <div class="app-stage position-relative w-100 d-flex flex-column">
+    <!-- Capa decorativa de aurora luminosa, rejilla tenue y grano cinematográfico -->
+    <div class="aurora-backdrop" aria-hidden="true">
+      <div class="aurora-grid"></div>
+      <div class="aurora-wave aurora-wave-blue"></div>
+      <div class="aurora-wave aurora-wave-magenta"></div>
+      <div class="aurora-wave aurora-wave-core"></div>
+      <div class="aurora-wave aurora-wave-violet"></div>
+      <div class="aurora-grain"></div>
+    </div>
 
-  <!-- Contenido principal responsive: formulario a la izquierda y tabla a la derecha en pantallas grandes -->
-  <main class="flex-grow-1 my-4">
-    <div class="row g-4 align-items-start">
-      <div class="col-12 col-lg-4">
-        <app-formulario-curso
-          (cursoAgregado)="agregarCurso($event)"
-        ></app-formulario-curso>
+    <!-- Contenedor principal con arquitectura editorial: barra de creación + grilla bento -->
+    <div class="container app-content position-relative py-4 py-md-5 px-3 px-md-5 d-flex flex-column flex-grow-1">
+      <!-- Encabezado del sistema -->
+      <div class="anim-entrada">
+        <app-encabezado></app-encabezado>
       </div>
 
-      <div class="col-12 col-lg-8">
-        <app-lista-cursos
-          [cursos]="cursos"
-          (eliminarCurso)="eliminarCurso($event)"
-        ></app-lista-cursos>
+      <!-- Contenido principal: barra flotante horizontal de registro arriba y tarjetas bento abajo -->
+      <main class="flex-grow-1 d-flex flex-column gap-5 my-3 my-md-4">
+        <div class="bloque-comando mx-auto w-100 anim-entrada anim-delay-1">
+          <app-formulario-curso
+            (cursoAgregado)="agregarCurso($event)"
+          ></app-formulario-curso>
+        </div>
+
+        <div class="bloque-catalogo w-100 anim-entrada anim-delay-2">
+          <app-lista-cursos
+            [cursos]="cursos"
+            (eliminarCurso)="eliminarCurso($event)"
+          ></app-lista-cursos>
+        </div>
+      </main>
+
+      <!-- Pie de página institucional -->
+      <div class="mt-4">
+        <app-pie-pagina></app-pie-pagina>
       </div>
     </div>
-  </main>
-
-  <!-- Pie de página institucional -->
-  <app-pie-pagina></app-pie-pagina>
+  </div>
 </div>

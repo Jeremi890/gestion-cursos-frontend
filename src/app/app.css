@@ -1,4 +1,150 @@
-/* Limita ligeramente el ancho máximo en pantallas muy grandes para mantener lectura cómoda */
-.container {
-  max-width: 1140px;
+/* Marco oscuro redondeado sobre el fondo gris grafito, fiel a la referencia */
+.app-stage {
+  max-width: 1280px;
+  background: var(--bg-stage);
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 40px 100px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.app-content {
+  max-width: 1180px;
+  z-index: 1;
+}
+
+.bloque-comando {
+  max-width: 1020px;
+}
+
+/* Fondo de ondas luminosas neón en diagonal (azul eléctrico -> magenta -> violeta) */
+.aurora-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+/* Rejilla geométrica ultra-tenue difuminada hacia los bordes */
+.aurora-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0.22;
+  -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 28%, #000 10%, transparent 78%);
+  mask-image: radial-gradient(ellipse 80% 65% at 50% 28%, #000 10%, transparent 78%);
+}
+
+/* Textura sutil de grano cinematográfico */
+.aurora-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.aurora-wave {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+}
+
+.aurora-wave-magenta {
+  width: 72%;
+  height: 230px;
+  top: 9%;
+  left: 14%;
+  filter: blur(84px);
+  opacity: 0.85;
+  background: linear-gradient(
+    90deg,
+    rgba(60, 40, 255, 0.28) 0%,
+    #e100ff 46%,
+    rgba(170, 0, 255, 0.9) 74%,
+    transparent 100%
+  );
+  transform: rotate(-17deg);
+  animation: auroraFloat 14s ease-in-out infinite alternate;
+}
+
+.aurora-wave-core {
+  width: 44%;
+  height: 110px;
+  top: 15%;
+  left: 28%;
+  filter: blur(56px);
+  opacity: 0.62;
+  background: linear-gradient(90deg, transparent, #ff2bf0 45%, #7b2cff 75%, transparent);
+  transform: rotate(-16deg);
+  animation: auroraFloat 11s ease-in-out infinite alternate;
+}
+
+.aurora-wave-blue {
+  width: 82%;
+  height: 300px;
+  top: 17%;
+  left: 6%;
+  filter: blur(92px);
+  opacity: 0.88;
+  background: radial-gradient(
+    ellipse at 74% 45%,
+    rgba(35, 52, 255, 0.98) 0%,
+    rgba(50, 28, 225, 0.58) 44%,
+    rgba(25, 20, 140, 0.16) 72%,
+    transparent 100%
+  );
+  transform: rotate(-14deg);
+  animation: auroraFloatReverse 18s ease-in-out infinite alternate;
+}
+
+.aurora-wave-violet {
+  width: 52%;
+  height: 240px;
+  bottom: 4%;
+  left: -8%;
+  filter: blur(90px);
+  background: radial-gradient(circle, rgba(41, 56, 255, 0.58) 0%, rgba(145, 36, 255, 0.34) 48%, transparent 75%);
+  opacity: 0.58;
+}
+
+@keyframes auroraFloat {
+  0% {
+    transform: rotate(-17deg) translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: rotate(-15deg) translate3d(2%, -14px, 0) scale(1.06);
+  }
+}
+
+@keyframes auroraFloatReverse {
+  0% {
+    transform: rotate(-14deg) translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: rotate(-16deg) translate3d(-2%, 12px, 0) scale(1.04);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .app-stage {
+    border-radius: 20px;
+  }
+
+  .aurora-wave-magenta,
+  .aurora-wave-core {
+    width: 112%;
+    left: -6%;
+    top: 6%;
+  }
+
+  .aurora-wave-blue {
+    width: 120%;
+    left: -10%;
+    top: 12%;
+  }
 }

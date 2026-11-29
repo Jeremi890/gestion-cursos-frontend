@@ -1,7 +1,374 @@
 @import "bootstrap/dist/css/bootstrap.min.css";
 
-/* Fondo suave para que resalten las tarjetas blancas de Bootstrap */
+/* ==========================================================================
+   Sistema de diseño oscuro neón premium (Aurora Magenta / Violeta / Cobalto)
+   ========================================================================== */
+:root {
+  --bg-outer: #111116;
+  --bg-stage: #05050a;
+  --surface-glass: rgba(13, 13, 24, 0.68);
+  --surface-glass-elevated: rgba(20, 20, 36, 0.8);
+  --surface-recessed: rgba(6, 6, 14, 0.62);
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-bright: rgba(255, 255, 255, 0.28);
+
+  --neon-magenta: #e100ff;
+  --neon-pink: #ff2a85;
+  --neon-violet: #7b2cff;
+  --neon-blue: #2938ff;
+  --neon-cyan: #38bdf8;
+
+  --text-primary: #ffffff;
+  --text-secondary: #b9b9d4;
+  --text-muted: #7d7d9c;
+
+  --font-display: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+html,
 body {
-  background-color: #f4f6f9;
-  color: #212529;
+  min-height: 100%;
+  background-color: var(--bg-outer);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: radial-gradient(circle at 50% -10%, #1d1a2c 0%, #121218 55%, #0c0c10 100%);
+}
+
+/* ==========================================================================
+   Tarjetas glassmórficas con borde degradado luminoso y profundidad
+   ========================================================================== */
+.panel-glass {
+  position: relative;
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgba(225, 0, 255, 0.085) 0%, transparent 55%),
+    radial-gradient(110% 80% at 100% 100%, rgba(41, 56, 255, 0.095) 0%, transparent 55%),
+    var(--surface-glass);
+  backdrop-filter: blur(26px) saturate(140%);
+  -webkit-backdrop-filter: blur(26px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 22px !important;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.62),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+    0 1px 0 rgba(255, 255, 255, 0.14) inset;
+  color: var(--text-primary);
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.35s ease;
+}
+
+/* Borde degradado neón sutil usando máscara CSS */
+.panel-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(225, 0, 255, 0.42),
+    rgba(255, 255, 255, 0.14) 38%,
+    rgba(255, 255, 255, 0.04) 62%,
+    rgba(41, 56, 255, 0.45)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.72;
+  transition: opacity 0.3s ease;
+}
+
+.panel-glass:hover {
+  box-shadow:
+    0 28px 68px rgba(0, 0, 0, 0.7),
+    0 0 36px rgba(135, 38, 255, 0.14),
+    0 1px 0 rgba(255, 255, 255, 0.18) inset;
+}
+
+.panel-glass:hover::after {
+  opacity: 1;
+}
+
+.panel-glass-header {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.01) 100%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+  padding: 1.25rem 1.5rem !important;
+}
+
+.panel-icon-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, rgba(225, 0, 255, 0.2), rgba(41, 56, 255, 0.22));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f4d9ff;
+  box-shadow:
+    0 0 18px rgba(225, 0, 255, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.panel-title {
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.panel-subtitle {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+/* ==========================================================================
+   Campos de formulario oscuros con ícono integrado y brillo en foco
+   ========================================================================== */
+.form-label-neon {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.input-icon-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-leading-icon {
+  position: absolute;
+  left: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  pointer-events: none;
+  z-index: 2;
+  transition: color 0.25s ease, filter 0.25s ease, transform 0.25s ease;
+}
+
+.input-icon-wrap:focus-within .input-leading-icon {
+  color: #f08cff;
+  filter: drop-shadow(0 0 8px rgba(225, 0, 255, 0.75));
+  transform: scale(1.06);
+}
+
+.input-neon {
+  background: var(--surface-recessed) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 14px !important;
+  color: var(--text-primary) !important;
+  padding: 0.78rem 1rem !important;
+  font-size: 0.92rem;
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.45),
+    0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.input-neon.has-icon {
+  padding-left: 2.75rem !important;
+}
+
+.input-neon:hover {
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  background: rgba(12, 12, 24, 0.78) !important;
+}
+
+.input-neon::placeholder {
+  color: #6d6d8c !important;
+}
+
+.input-neon:focus {
+  background: rgba(14, 12, 28, 0.88) !important;
+  border-color: rgba(225, 0, 255, 0.72) !important;
+  box-shadow:
+    0 0 0 3px rgba(177, 25, 255, 0.22),
+    0 0 24px rgba(123, 44, 255, 0.22),
+    inset 0 2px 6px rgba(0, 0, 0, 0.45) !important;
+  outline: none;
+}
+
+select.input-neon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23c8c8e6' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 0.95rem center !important;
+  background-size: 14px 12px !important;
+  cursor: pointer;
+}
+
+select.input-neon option {
+  background-color: #10101e;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Botones de alto contraste con destello (shimmer), íconos y halo neón
+   ========================================================================== */
+.btn-pill-light {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background: linear-gradient(180deg, #ffffff 0%, #eae8ff 100%);
+  color: #070710;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 9999px;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.9rem 1.75rem;
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.45),
+    0 0 24px rgba(225, 0, 255, 0.26),
+    inset 0 1px 0 #ffffff;
+  transition: transform 0.22s ease, box-shadow 0.28s ease, background 0.25s ease;
+}
+
+/* Destello diagonal al pasar el cursor */
+.btn-pill-light::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 75%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(225, 0, 255, 0.22) 45%,
+    rgba(255, 255, 255, 0.85) 50%,
+    rgba(41, 56, 255, 0.22) 55%,
+    transparent 100%
+  );
+  transform: skewX(-22deg);
+  transition: left 0.65s ease;
+  pointer-events: none;
+}
+
+.btn-pill-light:hover,
+.btn-pill-light:focus-visible {
+  background: linear-gradient(180deg, #ffffff 0%, #f5eeff 100%);
+  color: #06060b;
+  transform: translateY(-2px);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.52),
+    0 0 34px rgba(225, 0, 255, 0.55),
+    0 0 54px rgba(41, 56, 255, 0.38);
+}
+
+.btn-pill-light:hover::before {
+  left: 160%;
+}
+
+.btn-pill-light:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.btn-pill-light .btn-icon {
+  transition: transform 0.25s ease;
+}
+
+.btn-pill-light:hover .btn-icon {
+  transform: rotate(90deg) scale(1.08);
+}
+
+/* Botón acción secundaria glassmórfico con brillo magenta-rosa en hover */
+.btn-pill-outline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  background: rgba(255, 255, 255, 0.04);
+  color: #d0d0e8;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.44rem 1.02rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: all 0.22s ease;
+}
+
+.btn-pill-outline-danger:hover,
+.btn-pill-outline-danger:focus-visible {
+  background: linear-gradient(135deg, rgba(255, 42, 133, 0.24), rgba(225, 0, 255, 0.18));
+  border-color: rgba(255, 75, 152, 0.85);
+  color: #ff94c4;
+  transform: translateY(-1px);
+  box-shadow:
+    0 6px 18px rgba(255, 42, 133, 0.28),
+    0 0 18px rgba(255, 42, 133, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.btn-pill-outline-danger:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Animación de entrada suave reutilizable */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anim-entrada {
+  animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-delay-1 {
+  animation-delay: 0.08s;
+}
+
+.anim-delay-2 {
+  animation-delay: 0.16s;
+}
+
+/* Scrollbar sutil en tema oscuro */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(225, 0, 255, 0.5);
 }
